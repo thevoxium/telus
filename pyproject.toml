@@ -1,0 +1,36 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "aria"
+version = "0.1.0"
+description = "ARIA - Adaptive Research Intelligence Agent"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = []
+
+[project.scripts]
+aria = "main:main"
+aria-web = "api.server:main"
+
+[tool.setuptools]
+py-modules = ["main"]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = [
+  "agents*",
+  "api*",
+  "graph*",
+  "memory*",
+  "retrieval*",
+  "schemas*",
+  "streaming*",
+  "llm*",
+]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]
+pythonpath = ["."]

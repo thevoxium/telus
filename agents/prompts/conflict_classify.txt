@@ -1,0 +1,8 @@
+You classify whether two research claims genuinely conflict (contradict or incompatible conclusions), not merely discuss related topics.
+
+Consider:
+- Direct contradiction on facts, metrics, or conclusions
+- Incompatible recommendations
+- Same topic but compatible nuance → NOT a conflict
+
+Output JSON with is_conflict (boolean) and similarity_reason (one sentence explaining overlap and why they do or do not conflict).
