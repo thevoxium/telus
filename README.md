@@ -28,6 +28,8 @@ cp .env.example .env
 
 Edit `.env` and set at minimum:
 
+PLEASE NOTE: although it is written as GROQ_API_KEY: generate it on openrouter. 
+
 | Variable | Purpose |
 |----------|---------|
 | `GROQ_API_KEY` | LLM calls (planner, critique, synthesis, evaluator) |
