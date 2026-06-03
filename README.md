@@ -1,8 +1,7 @@
-# ARIA ù Adaptive Research Intelligence Agent
+# ARIA Adaptive Research Intelligence Agent
 
 Multi-agent research system for the [ARIA Senior AI Engineer assessment](../ARIA_Assessment_SrAIEngineer%20(2).pdf). ARIA decomposes a research question into a task DAG, retrieves evidence with HyDE + reranking, resolves conflicts with principled critique, synthesizes a cited report, evaluates quality, and replans on specific failure dimensions until a quality threshold is met or the replan budget is exhausted.
 
-Architecture details: [design/DESIGN.md](design/DESIGN.md) (Phase 9).
 
 ---
 
@@ -192,24 +191,6 @@ On budget exhaust, the run returns the **best prior evaluation** by aggregate sc
 
 ---
 
-## Groq models and rate limits
-
-All agents share [`llm/groq_client.py`](llm/groq_client.py) (`complete_json` / `complete_text`) with structured Pydantic outputs.
-
-| Env var | Default model | Typical use |
-|---------|---------------|-------------|
-| `GROQ_MODEL` | `llama-3.3-70b-versatile` | Planner, critique, synthesis, evaluator |
-| `GROQ_MODEL_FAST` | `llama-3.1-8b-instant` | Claim extraction, conflict classification |
-
-**Developer (free) tier limits** (per model, per organization ù verify yours at [console.groq.com/settings/limits](https://console.groq.com/settings/limits)):
-
-| Model | RPM | TPM | RPD |
-|-------|-----|-----|-----|
-| `llama-3.3-70b-versatile` | 30 | 12,000 | 1,000 |
-| `llama-3.1-8b-instant` | 30 | 6,000 | 14,400 |
-
-Limits are independent: a **429** can mean requests/minute, tokens/minute, or requests/day. The client retries transient errors (including 429) with exponential backoff via `tenacity`; honor `retry-after` when present.
-
 **Practical guidance for ARIA:**
 
 - A full run issues many LLM calls (planning, HyDE, claims, critique, synthesis, evaluation). Expect **several minutes** on the free tier; watch TPM on long sections.
@@ -223,7 +204,7 @@ Call logs: `outputs/logs/{run_id}.jsonl` (model, agent, token estimates).
 
 ## Tests
 
-No live API keys required ù HTTP is mocked with `respx`, Groq with fixtures.
+No live API keys required  HTTP is mocked with `respx`, Groq with fixtures.
 
 ```bash
 cd aria
@@ -256,7 +237,7 @@ web/static/   Chat frontend (HTML, CSS, JS)
 
 ## Bonus features
 
-- **Context budgeting** ù token/URL/chunk limits per task from complexity (`agents/context_budget.py`)
-- **Citation verification** ù claim vs cached source text (`agents/citation_verify.py`)
-- **Multi-hop DAG** ù task dependencies enforced in memory `get_ready_tasks()`
-- **Streaming** ù `--- SECTION: {title} ---` on stdout + `report.partial.md` during synthesis
+- **Context budgeting** token/URL/chunk limits per task from complexity (`agents/context_budget.py`)
+- **Citation verification** claim vs cached source text (`agents/citation_verify.py`)
+- **Multi-hop DAG** task dependencies enforced in memory `get_ready_tasks()`
+- **Streaming**  `--- SECTION: {title} ---` on stdout + `report.partial.md` during synthesis
