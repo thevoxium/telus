@@ -1,6 +1,6 @@
 # ARIA Adaptive Research Intelligence Agent
 
-Multi-agent research system for the [ARIA Senior AI Engineer assessment](../ARIA_Assessment_SrAIEngineer%20(2).pdf). ARIA decomposes a research question into a task DAG, retrieves evidence with HyDE + reranking, resolves conflicts with principled critique, synthesizes a cited report, evaluates quality, and replans on specific failure dimensions until a quality threshold is met or the replan budget is exhausted.
+Multi-agent research system. ARIA decomposes a research question into a task DAG, retrieves evidence with HyDE + reranking, resolves conflicts with principled critique, synthesizes a cited report, evaluates quality, and replans on specific failure dimensions until a quality threshold is met or the replan budget is exhausted.
 
 
 ---
